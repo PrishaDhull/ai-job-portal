@@ -42,3 +42,16 @@ def get_current_user(
 
     return user
 
+
+
+from models import User
+
+def require_complete_profile(current_user: User = Depends(get_current_user)):
+
+    if not current_user.is_profile_complete:
+        raise HTTPException(
+            status_code=403,
+            detail="Complete your profile before accessing this feature."
+        )
+
+    return current_user
