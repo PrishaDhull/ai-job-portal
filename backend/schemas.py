@@ -33,38 +33,38 @@ class CandidateProfileResponse(BaseModel):
     id: int
     user_id: int
 
-    name: str
-    linkedin: str
-    github: Optional[str]
+    name: Optional[str] = None
+    linkedin: Optional[str] = None
+    github: Optional[str] = None
 
-    experience: str
-    education: str
+    experience: Optional[str] = None
+    education: Optional[str] = None
 
-    phone: str
-    email: str
-    address: str
+    phone: Optional[str] = None
+    email: Optional[str] = None
+    address: Optional[str] = None
 
-    skills: Optional[str]
-    projects: Optional[str]
-    certifications: Optional[str]
+    skills: Optional[str] = None
+    projects: Optional[str] = None
+    certifications: Optional[str] = None
+    resume_url: Optional[str] = None
 
     class Config:
         from_attributes = True
 
 
 class RecruiterProfileCreate(BaseModel):
-    name: str
-    linkedin: str
-    github: Optional[str] = None
-
-    experience: str
-    job_title: str
-    company: str
-
-    email: str
-
-    education: Optional[str] = None
+    recruiter_name: Optional[str] = None
+    company_name: Optional[str] = None
+    company_description: Optional[str] = None
+    email: Optional[str] = None
     phone: Optional[str] = None
+    location: Optional[str] = None
+    linkedin: Optional[str] = None
+    github: Optional[str] = None
+    job_title: Optional[str] = None
+    education: Optional[str] = None
+    resume_url: Optional[str] = None
 
 
 class CandidateProfileUpdate(BaseModel):
@@ -87,37 +87,39 @@ class CandidateProfileUpdate(BaseModel):
 class RecruiterProfileResponse(BaseModel):
     id: int
     user_id: int
-
-    name: str
-    linkedin: str
-    github: Optional[str]
-
-    experience: str
-    job_title: str
-    company: str
-
-    email: str
-    education: Optional[str]
-    phone: Optional[str]
+    recruiter_name: Optional[str] = None
+    company_name: Optional[str] = None
+    company_description: Optional[str] = None
+    email: Optional[str] = None
+    phone: Optional[str] = None
+    location: Optional[str] = None
+    linkedin: Optional[str] = None
+    github: Optional[str] = None
+    job_title: Optional[str] = None
+    education: Optional[str] = None
+    resume_url: Optional[str] = None
 
     class Config:
         from_attributes = True
+        populate_by_name = True
 
 
 class JobCreate(BaseModel):
     title: str
     description: str
-    location: str
-    min_experience: int
+    location: Optional[str] = "Remote"
+    min_experience: Optional[int] = 0
 
 
 class JobResponse(BaseModel):
     id: int
     title: str
     description: str
-    location: str
-    min_experience: int
+    location: Optional[str] = "Remote"
+    min_experience: Optional[int] = 0
     recruiter_id: int
+    company_name: Optional[str] = None
+    recruiter_name: Optional[str] = None
 
     class Config:
         from_attributes = True

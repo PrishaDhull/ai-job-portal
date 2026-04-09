@@ -63,24 +63,23 @@ class RecruiterProfile(Base):
     id = Column(Integer, primary_key=True, index=True)
     user_id = Column(Integer, ForeignKey("users.id"))
 
-    name = Column(String)
-    linkedin = Column(String)
-    github = Column(String)
-
-    experience = Column(String)
-    job_title = Column(String)
-    company = Column(String)
-
-    education = Column(String)
+    recruiter_name = Column(String)
+    company_name = Column(String)
+    company_description = Column(Text)
 
     email = Column(String)
     phone = Column(String)
+    location = Column(String)
 
-    resume_url = Column(String)  # private resume
+    linkedin = Column(String)
+    github = Column(String)
+
+    job_title = Column(String)
+    education = Column(String)
+
+    resume_url = Column(String)
 
     user = relationship("User", back_populates="recruiter_profile")
-
-
 # -------------------------
 # JOBS TABLE
 # -------------------------
@@ -112,3 +111,4 @@ class Application(Base):
     job_id = Column(Integer, ForeignKey("jobs.id"))
 
     match_score = Column(Integer)
+    status = Column(String, default="pending")
